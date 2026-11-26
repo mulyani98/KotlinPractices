@@ -14,6 +14,9 @@ import com.mououoo.kotlinpractices.activity.TaskTwoActivity
 import com.mououoo.kotlinpractices.activity.ThreadAndExecutorActivity
 import com.mououoo.kotlinpractices.jetpackcompose.JetpackComposeMain
 import com.mououoo.kotlinpractices.trial.employee.EmployeeActivity
+import com.mououoo.kotlinpractices.trial.rol.DisposableEffectMain
+import com.mououoo.kotlinpractices.trial.rol.RememberCoroutineScopeMain
+import com.mououoo.kotlinpractices.trial.rol.RepeatOnLifeCycleMain
 import com.mououoo.kotlinpractices.trial.user.UserActivity
 
 class MenuHomeViewModel : ViewModel() {
@@ -83,6 +86,24 @@ class MenuHomeViewModel : ViewModel() {
                 title = context.getString(R.string.jetpack_compose_title),
                 onClick = {
                     context.startActivity(Intent(context, JetpackComposeMain::class.java))
+                }
+            ),
+            MenuItemData(
+                title = context.getString(R.string.repeat_on_lifecycle),
+                onClick = {
+                    context.startActivity(Intent(context, RepeatOnLifeCycleMain::class.java))
+                }
+            ),
+            MenuItemData(
+                title = context.getString(R.string.remember_coroutine_scope),
+                onClick = {
+                    context.startActivity(Intent(context, RememberCoroutineScopeMain::class.java))
+                }
+            ),
+            MenuItemData(
+                title = context.getString(R.string.disposable_effect),
+                onClick = {
+                    context.startActivity(Intent(context, DisposableEffectMain::class.java))
                 }
             )
         )

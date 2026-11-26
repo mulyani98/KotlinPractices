@@ -65,6 +65,10 @@
 
     <string name="jetpack_compose_title">Jetpack Compose</string>
 
+    <string name="repeat_on_lifecycle">Repeat On Lifecycle</string>
+    <string name="remember_coroutine_scope">Remember Coroutine Scope</string>
+    <string name="disposable_effect">Disposable Effect</string>
+
 
 
 </resources>
