@@ -100,5 +100,7 @@ dependencies {
 
     implementation(project(":feature-calculator"))
 
+    implementation(libs.androidx.navigation.compose)
+
     implementation(libs.androidx.constraintlayout.compose)
 }

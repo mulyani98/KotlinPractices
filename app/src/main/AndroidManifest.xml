@@ -102,6 +102,11 @@
             android:exported="false">
         </activity>
 
+        <activity
+            android:name=".trial.navigation.NavigationMainActivity"
+            android:exported="false">
+        </activity>
+
 
     </application>
 
