@@ -108,7 +108,7 @@ class MenuHomeViewModel : ViewModel() {
                 }
             ),
             MenuItemData(
-                title = context.getString(R.string.navigation_screen),
+                title = context.getString(R.string.navigation),
                 onClick = {
                     context.startActivity(Intent(context, NavigationMainActivity::class.java))
                 }
