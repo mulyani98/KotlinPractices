@@ -107,6 +107,11 @@
             android:exported="false">
         </activity>
 
+        <activity
+            android:name=".trial.side_effect.LaunchedEffectActivity"
+            android:exported="false">
+        </activity>
+
 
     </application>
 

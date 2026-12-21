@@ -18,6 +18,7 @@ import com.mououoo.kotlinpractices.trial.navigation.NavigationMainActivity
 import com.mououoo.kotlinpractices.trial.rol.DisposableEffectMain
 import com.mououoo.kotlinpractices.trial.rol.RememberCoroutineScopeMain
 import com.mououoo.kotlinpractices.trial.rol.RepeatOnLifeCycleMain
+import com.mououoo.kotlinpractices.trial.side_effect.LaunchedEffectActivity
 import com.mououoo.kotlinpractices.trial.user.UserActivity
 
 class MenuHomeViewModel : ViewModel() {
@@ -111,6 +112,12 @@ class MenuHomeViewModel : ViewModel() {
                 title = context.getString(R.string.navigation),
                 onClick = {
                     context.startActivity(Intent(context, NavigationMainActivity::class.java))
+                }
+            ),
+            MenuItemData(
+                title = context.getString(R.string.launched_effect),
+                onClick = {
+                    context.startActivity(Intent(context, LaunchedEffectActivity::class.java))
                 }
             )
         )

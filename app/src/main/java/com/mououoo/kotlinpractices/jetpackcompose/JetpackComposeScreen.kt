@@ -2,21 +2,23 @@ package com.mououoo.kotlinpractices.jetpackcompose
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.material.Button
-import androidx.compose.material.Icon
-import androidx.compose.material.MaterialTheme
-import androidx.compose.material.Text
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.FaceRetouchingNatural
+import androidx.compose.material3.Button
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
@@ -35,7 +37,15 @@ import androidx.constraintlayout.compose.ConstraintLayout
 @Composable
 fun HaloCompose() {
     println("Call Screen")
-    Text("Hallo My Coffee")
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(16.dp),
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Text("Hallo My Coffee")
+    }
 }
 
 @Preview(showBackground = true)
@@ -137,7 +147,7 @@ fun BoxDemo() {
 fun ItemVsItemsLazyColumn() {
     LazyColumn {
         item {
-            Text("Header", style = MaterialTheme.typography.h6)
+            Text("Header", style = MaterialTheme.typography.bodySmall)
             Spacer(modifier = Modifier.height(15.dp))
         }
 
@@ -147,7 +157,7 @@ fun ItemVsItemsLazyColumn() {
 
         item {
             Spacer(modifier = Modifier.height(15.dp))
-            Text("Footer", style = MaterialTheme.typography.h6)
+            Text("Footer", style = MaterialTheme.typography.bodySmall)
         }
     }
 }

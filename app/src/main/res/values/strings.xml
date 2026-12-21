@@ -3,7 +3,7 @@
     <string name="go_to_task_one">Task One</string>
     <string name="go_to_task_two">Task Two</string>
     <string name="go_to_dispatcher_type">Dispatcher Type</string>
-    <string name="task_two_description">Buat kelas untuk menjumlah 2 array. Harus ada interface fungsi untuk menjumlah, buat kelas untuk implementasi dari interface tersebut, dan jumlah dua array dengan index yg sama, misal:\n a = {1, 2, 3, 4}\n b = {5, 6, 7}\n c = a + b\n hasil c: 6, 8, 10, 4\n pakai kotlin</string>
+    <string name="task_two_description">Create a class to add two arrays. Define an interface with a function for addition, then create a class that implements the interface. Add the elements of both arrays at the same index. If one array is shorter, keep the remaining elements from the longer array. For example:\n a = {1, 2, 3, 4}\n b = {5, 6, 7}\n c = a + b\n Result c: 6, 8, 10, 4\n Use Kotlin.</string>
     <string name="result_btn">Result</string>
     <string name="result_tv">…</string>
     <string name="back_btn">Back</string>
@@ -49,7 +49,7 @@
     <string name="cancel">Cancel</string>
     <string name="idle">Idle</string>
     <string name="thread_cancelled_interrupted">Thread cancelled/interrupted</string>
-    <string name="executor_task_cancelled_interrupted">Executor task cancelled/interrupted</string>
+    <string name="executor_task_cancelled_interrupted">Executor task canceled/interrupted</string>
     <string name="start_coroutine">Start Coroutine</string>
     <string name="cancelling_coroutine">⏳Cancelling coroutine…</string>
     <string name="coroutine_task_cancelled">❌Coroutine task cancelled</string>
@@ -70,6 +70,8 @@
     <string name="disposable_effect">Disposable Effect</string>
 
     <string name="navigation">Navigation</string>
+    <string name="launched_effect">Launched Effect</string>
+    <string name="side_effect">Side Effect</string>
 
 
 
