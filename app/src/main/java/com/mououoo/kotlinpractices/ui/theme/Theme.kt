@@ -1,34 +1,25 @@
 package com.mououoo.kotlinpractices.ui.theme
 
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
-
 import androidx.compose.runtime.Composable
 
-private val DarkColorPalette = darkColorScheme(
-    primary = Purple200,
-    onPrimary = Purple700,
-    secondary = Teal200
-)
-
 private val LightColorPalette = lightColorScheme(
-    primary = RustRed,
-    onPrimary = SoftPink,
-    secondary = SandWhite
+    primary = CherryBlossom,
+    onPrimary = CherryBlack,
+    secondary = CherryMint,
+    onSecondary = CherryBlack,
+    background = CherryWhite,
+    onBackground = CherryBlack,
+    surface = CherryWhite,
+    onSurface = CherryBlack
 )
 
 @Composable
 fun MyAppTheme(
-    darkTheme: Boolean = isSystemInDarkTheme(),
     content: @Composable () -> Unit
 ) {
-    val colors = if (darkTheme) {
-        DarkColorPalette
-    } else {
-        LightColorPalette
-    }
+    val colors = LightColorPalette
 
     MaterialTheme(
         colorScheme = colors,

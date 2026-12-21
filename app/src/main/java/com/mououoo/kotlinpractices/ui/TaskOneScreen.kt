@@ -4,17 +4,14 @@ import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.statusBars
-import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -44,9 +41,6 @@ fun TaskOneScreen(viewModel: CounterViewModel) {
     Scaffold(
         topBar = {
             TopAppBar(
-                modifier = Modifier
-                    .statusBarsPadding()
-                    .windowInsetsPadding(WindowInsets.statusBars),
                 title = {
                     Row(
                         verticalAlignment = Alignment.CenterVertically
@@ -102,14 +96,26 @@ fun TaskOneScreen(viewModel: CounterViewModel) {
 
                 item {
                     // Button to increase values
-                    Button(onClick = { viewModel.increaseValueByFive() }) {
+                    Button(
+                        onClick = { viewModel.increaseValueByFive() },
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = MaterialTheme.colorScheme.secondary,
+                            contentColor = MaterialTheme.colorScheme.onSecondary
+                        )
+                    ) {
                         Text(text = stringResource(id = R.string.increase_value))
                     }
                 }
 
                 item {
                     // Button to reset values
-                    Button(onClick = { viewModel.resetValueToDefault() }) {
+                    Button(
+                        onClick = { viewModel.resetValueToDefault() },
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = MaterialTheme.colorScheme.secondary,
+                            contentColor = MaterialTheme.colorScheme.onSecondary
+                        )
+                    ) {
                         Text(text = stringResource(id = R.string.reset_value))
                     }
                 }

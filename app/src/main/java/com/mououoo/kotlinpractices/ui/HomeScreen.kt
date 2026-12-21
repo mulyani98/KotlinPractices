@@ -8,14 +8,11 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
@@ -48,9 +45,9 @@ import com.mououoo.kotlinpractices.viewmodel.MenuHomeViewModel
 fun MainScreen(menuViewModel: MenuHomeViewModel = viewModel()) {
     val context = LocalContext.current
     val menuItems = menuViewModel.getMenuItems(context)
-    val insets = WindowInsets.systemBars.asPaddingValues()
 
     Scaffold(
+        containerColor = MaterialTheme.colorScheme.background,
         topBar = {
             TopAppBar(
                 title = {
@@ -65,8 +62,7 @@ fun MainScreen(menuViewModel: MenuHomeViewModel = viewModel()) {
                     containerColor = MaterialTheme.colorScheme.primary
                 )
             )
-        },
-        modifier = Modifier.padding(insets)
+        }
     ) { paddingValues ->
         Column(
             modifier = Modifier
@@ -113,7 +109,8 @@ fun HomeItem(text: String, onClick: () -> Unit) {
     Card(
         shape = RoundedCornerShape(8.dp),
         colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.secondary
+            containerColor = MaterialTheme.colorScheme.secondary,
+            contentColor = MaterialTheme.colorScheme.onSecondary
         ),
         modifier = Modifier
             .fillMaxWidth()
@@ -142,7 +139,8 @@ fun HomeItemWithIcon(text: String, onClick: () -> Unit, iconRes: Int) {
     Card(
         shape = RoundedCornerShape(8.dp),
         colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.secondary
+            containerColor = MaterialTheme.colorScheme.secondary,
+            contentColor = MaterialTheme.colorScheme.onSecondary
         ),
         modifier = Modifier
             .fillMaxWidth()

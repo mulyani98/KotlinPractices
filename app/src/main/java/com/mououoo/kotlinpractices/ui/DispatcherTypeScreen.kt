@@ -5,16 +5,13 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.statusBars
-import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -52,9 +49,6 @@ fun TaskThreeScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                modifier = Modifier
-                    .statusBarsPadding()
-                    .windowInsetsPadding(WindowInsets.statusBars),
                 title = {
                     Row(
                         verticalAlignment = Alignment.CenterVertically
@@ -89,40 +83,73 @@ fun TaskThreeScreen(
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            Button(onClick = {
-                coroutineScope.launch {
-                    result = fetchData()
-                }
-            }) {
+            Button(
+                onClick = {
+                    coroutineScope.launch {
+                        result = fetchData()
+                    }
+                },
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.secondary,
+                    contentColor = MaterialTheme.colorScheme.onSecondary
+                )
+            ) {
                 Text("Running coroutine")
             }
 
-            Button(onClick = {
-                onRunDefault { data ->
-                    result = data
-                }
-            }) {
+            Button(
+                onClick = {
+                    onRunDefault { data ->
+                        result = data
+                    }
+                },
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.secondary,
+                    contentColor = MaterialTheme.colorScheme.onSecondary
+                )
+            ) {
                 Text("Run with Default")
             }
-            Button(onClick = {
-                onRunIO { data ->
-                    result = data
-                }
-            }) {
+
+            Button(
+                onClick = {
+                    onRunIO { data ->
+                        result = data
+                    }
+                },
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.secondary,
+                    contentColor = MaterialTheme.colorScheme.onSecondary
+                )
+            ) {
                 Text("Run with IO")
             }
-            Button(onClick = {
-                onRunMain { data ->
-                    result = data
-                }
-            }) {
+
+            Button(
+                onClick = {
+                    onRunMain { data ->
+                        result = data
+                    }
+                },
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.secondary,
+                    contentColor = MaterialTheme.colorScheme.onSecondary
+                )
+            ) {
                 Text("Run with Main")
             }
-            Button(onClick = {
-                onRunUnconfined { data ->
-                    result = data
-                }
-            }) {
+
+            Button(
+                onClick = {
+                    onRunUnconfined { data ->
+                        result = data
+                    }
+                },
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.secondary,
+                    contentColor = MaterialTheme.colorScheme.onSecondary
+                )
+            ) {
                 Text("Run with Unconfined")
             }
         }

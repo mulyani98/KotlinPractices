@@ -47,7 +47,7 @@ dependencies {
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     implementation(libs.androidx.ui)
-    implementation(libs.androidx.material)
+    implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.ui.tooling.preview)
     implementation(libs.lifecycle.viewmodel.compose)
     implementation(libs.androidx.activity.compose)

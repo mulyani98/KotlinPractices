@@ -11,14 +11,16 @@
         android:id="@+id/btnStartThread"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:backgroundTint="@color/sand_white"
+        android:backgroundTint="@color/cherry_mint"
+        android:textColor="@color/cherry_black"
         android:text="@string/start_with_thread" />
 
     <Button
         android:id="@+id/btnStartExecutor"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:backgroundTint="@color/sand_white"
+        android:backgroundTint="@color/cherry_mint"
+        android:textColor="@color/cherry_black"
         android:text="@string/start_with_executor"
         android:layout_marginTop="16dp" />
 
@@ -26,7 +28,8 @@
         android:id="@+id/btnCancel"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:backgroundTint="@color/sand_white"
+        android:backgroundTint="@color/cherry_mint"
+        android:textColor="@color/cherry_black"
         android:text="@string/cancel"
         android:layout_marginTop="16dp"
         android:enabled="false" />
@@ -43,6 +46,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/idle"
+        android:textColor="@color/cherry_black"
         android:textSize="18sp"
         android:layout_marginTop="24dp" />
 </LinearLayout>

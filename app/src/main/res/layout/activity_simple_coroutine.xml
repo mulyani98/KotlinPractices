@@ -12,6 +12,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="@string/idle"
+        android:textColor="@color/cherry_black"
         android:textSize="18sp"
         android:paddingBottom="16dp"/>
 
@@ -28,7 +29,8 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/start_coroutine"
-        android:backgroundTint="@color/sand_white"
+        android:backgroundTint="@color/cherry_mint"
+        android:textColor="@color/cherry_black"
         android:layout_marginTop="24dp"/>
 
     <Button
@@ -37,6 +39,7 @@
         android:layout_height="wrap_content"
         android:text="@string/cancel"
         android:layout_marginTop="12dp"
-        android:backgroundTint="@color/sand_white"
+        android:backgroundTint="@color/cherry_mint"
+        android:textColor="@color/cherry_black"
         android:enabled="false"/>
 </LinearLayout>

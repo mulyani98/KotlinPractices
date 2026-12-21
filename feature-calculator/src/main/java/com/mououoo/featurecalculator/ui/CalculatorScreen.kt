@@ -8,12 +8,14 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.Button
-import androidx.compose.material.MaterialTheme
-import androidx.compose.material.Text
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -53,7 +55,7 @@ fun CalculatorContent(
         // Text for expression
         Text(
             text = state.expression,
-            style = MaterialTheme.typography.h2,
+            style = MaterialTheme.typography.headlineMedium,
             modifier = Modifier
                 .fillMaxWidth()
                 .testTag("expression") // ID for testing
@@ -64,7 +66,7 @@ fun CalculatorContent(
         // Text for result
         Text(
             text = state.result,
-            style = MaterialTheme.typography.h2,
+            style = MaterialTheme.typography.headlineMedium,
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(bottom = 32.dp)
@@ -89,15 +91,19 @@ fun CalculatorContent(
                             when (button) {
                                 "C" -> onEvent(CalculatorEvent.OnClearClick)
                                 "=" -> onEvent(CalculatorEvent.OnEqualClick)
-                                "+", "-", "*", "/"
-                                    -> onEvent(CalculatorEvent.OnOperatorClick(button))
-                                else
-                                    -> onEvent(CalculatorEvent.OnNumberClick(button))
+                                "+", "-", "*", "/" ->
+                                    onEvent(CalculatorEvent.OnOperatorClick(button))
+                                else ->
+                                    onEvent(CalculatorEvent.OnNumberClick(button))
                             }
                         },
                         modifier = Modifier
                             .weight(1f)
-                            .padding(4.dp)
+                            .padding(4.dp),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = Color(0xFFD5F3D8),
+                            contentColor = Color.Black
+                        )
                     ) {
                         Text(button)
                     }

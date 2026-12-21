@@ -20,4 +20,7 @@
     <color name="rust_red">#D56062</color>
     <color name="bright_red">#FF0000</color>
     <color name="kotlin_icon_background">#89E067</color>
+    <color name="cherry_blossom">#F2C7C7</color>
+    <color name="cherry_mint">#D5F3D8</color>
+    <color name="cherry_black">#000000</color>
 </resources>
