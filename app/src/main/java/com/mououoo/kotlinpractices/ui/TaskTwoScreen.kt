@@ -13,15 +13,16 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.material.Button
-import androidx.compose.material.Icon
-import androidx.compose.material.IconButton
-import androidx.compose.material.MaterialTheme
-import androidx.compose.material.Scaffold
-import androidx.compose.material.Text
-import androidx.compose.material.TopAppBar
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material3.Button
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
@@ -30,6 +31,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.mououoo.kotlinpractices.R
 import com.mououoo.kotlinpractices.viewmodel.ArraySummationViewModel
 
@@ -62,7 +64,9 @@ fun TaskTwoScreen(viewModel: ArraySummationViewModel) {
                         Spacer(modifier = Modifier.weight(1f))
                     }
                 },
-                backgroundColor = MaterialTheme.colors.primary
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.primary
+                )
             )
         }
     ) { paddingValues ->
@@ -119,7 +123,7 @@ fun TaskTwoScreen(viewModel: ArraySummationViewModel) {
 @Preview(showBackground = true)
 @Composable
 fun PreviewTaskTwoScreen() {
-    val viewModel = ArraySummationViewModel()
+    val viewModel: ArraySummationViewModel = viewModel()
     TaskTwoScreen(
         viewModel = viewModel
     )

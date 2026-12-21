@@ -1,4 +1,4 @@
-package com.mououoo.kotlinpractices.jetpackcompose
+package com.mououoo.kotlinpractices.jetpack_compose
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity

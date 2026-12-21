@@ -15,6 +15,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlin.time.Duration.Companion.milliseconds
 
 class DispatcherTypeActivity : AppCompatActivity() {
 
@@ -65,7 +66,7 @@ class DispatcherTypeActivity : AppCompatActivity() {
     }
 
     private suspend fun fetchData(): String {
-        delay(2000) // 2 sec delay simulation
+        delay(2000.milliseconds) // 2 sec delay simulation
         return "✅ Successfully fetched data from the coroutine!"
     }
 }

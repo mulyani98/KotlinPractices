@@ -30,7 +30,7 @@ class TestClass {
             }
         }
         runningThread.start()
-        // "After executing runningThread.start(), the subsequent code will continue to run independently
+        // After executing runningThread.start(), the subsequent code will continue to run independently
         // and will not depend on the worker thread process.
 
         runningThread.join() // Join the thread to wait for its completion.

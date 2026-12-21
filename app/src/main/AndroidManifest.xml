@@ -83,7 +83,7 @@
         </activity>
 
         <activity
-            android:name=".jetpackcompose.JetpackComposeMain"
+            android:name=".jetpack_compose.JetpackComposeMain"
             android:exported="false">
         </activity>
 

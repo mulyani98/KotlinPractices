@@ -38,7 +38,7 @@ fun CalculatorScreen(
 }
 
 @Composable
-// Main UI layout for calculator (Pure UI, doesn't know vm, stateflow, data, only know state)
+// Main UI layout for calculator (Pure UI, doesn't know vm, state-flow, data, only know state)
 fun CalculatorContent(
     state: CalculatorUiState,
     onEvent: (CalculatorEvent) -> Unit

@@ -12,7 +12,7 @@ import com.mououoo.kotlinpractices.activity.KotlinNotesActivity
 import com.mououoo.kotlinpractices.activity.TaskOneActivity
 import com.mououoo.kotlinpractices.activity.TaskTwoActivity
 import com.mououoo.kotlinpractices.activity.ThreadAndExecutorActivity
-import com.mououoo.kotlinpractices.jetpackcompose.JetpackComposeMain
+import com.mououoo.kotlinpractices.jetpack_compose.JetpackComposeMain
 import com.mououoo.kotlinpractices.trial.employee.EmployeeActivity
 import com.mououoo.kotlinpractices.trial.navigation.NavigationMainActivity
 import com.mououoo.kotlinpractices.trial.rol.DisposableEffectMain

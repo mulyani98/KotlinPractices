@@ -2,7 +2,6 @@ package com.mououoo.kotlinpractices
 
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.StandardTestDispatcher
@@ -70,11 +69,6 @@ class CoroutineTesting {
         val job = launch {
             delay(1000.milliseconds)
             result = "Updated"
-        }
-
-        val jobTwo = launch {
-            delay(500.milliseconds)
-            result = "Updated JobTwo"
         }
 
         job.join() // wait for job finished

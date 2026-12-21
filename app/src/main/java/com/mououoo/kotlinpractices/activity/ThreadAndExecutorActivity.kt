@@ -10,6 +10,7 @@ import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import com.mououoo.kotlinpractices.R
+import com.mououoo.kotlinpractices.util.SafeLogKotlin
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 import java.util.concurrent.Future
@@ -68,6 +69,7 @@ class ThreadAndExecutorActivity : AppCompatActivity() {
                 Thread.sleep(3000) // Delay 3 sec
                 updateStatus(getString(R.string.thread_finished))
             } catch (e: InterruptedException) {
+                SafeLogKotlin.e("ThreadAndExecutorActivity","Exception e: $e")
                 updateStatus(getString(R.string.thread_cancelled_interrupted))
             } finally {
                 finishTask()
@@ -88,6 +90,7 @@ class ThreadAndExecutorActivity : AppCompatActivity() {
                 updateStatus(getString(R.string.executor_finished))
             } catch (e: InterruptedException) {
                 updateStatus(getString(R.string.executor_task_cancelled_interrupted))
+                SafeLogKotlin.e("ThreadAndExecutorActivity","Exception e: $e")
             } finally {
                 finishTask()
             }

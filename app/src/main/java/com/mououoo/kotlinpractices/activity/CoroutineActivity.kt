@@ -1,6 +1,7 @@
 package com.mououoo.kotlinpractices.activity
 
 import android.os.Bundle
+import android.util.Log
 import android.widget.Button
 import android.widget.TextView
 import android.widget.Toast
@@ -8,6 +9,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.WindowCompat
 import com.mououoo.kotlinpractices.R
+import com.mououoo.kotlinpractices.util.SafeLogKotlin
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -18,6 +20,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlin.coroutines.cancellation.CancellationException
+import kotlin.time.Duration.Companion.milliseconds
 
 class CoroutineActivity : AppCompatActivity() {
     private val activityScope = CoroutineScope(Dispatchers.Main + SupervisorJob())
@@ -48,6 +51,7 @@ class CoroutineActivity : AppCompatActivity() {
                     resultTextView.text = result
                 } catch (e: CancellationException) {
                     resultTextView.text = getString(R.string.fetch_data_canceled)
+                    SafeLogKotlin.e("CoroutineActivity","Exception e: $e")
                 }
             }
         }
@@ -101,7 +105,7 @@ class CoroutineActivity : AppCompatActivity() {
     }
 
     private suspend fun fetchData(): String {
-        delay(2000)
+        delay(2000.milliseconds)
         return withContext(Dispatchers.Main) {
             getString(R.string.fetch_data_success)
         }

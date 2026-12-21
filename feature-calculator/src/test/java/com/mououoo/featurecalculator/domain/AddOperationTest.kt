@@ -25,7 +25,7 @@ Key focus:
 class AddOperationTest {
 
     // Declare variable for the class under test (AddOperation)
-    // 'lateinit' means it will be initialized later (not at declaration time)
+    // 'late init' means it will be initialized later (not at declaration time)
     private lateinit var addOperation: AddOperation
 
     @Before

@@ -4,6 +4,6 @@ package com.mououoo.featurecalculator.domain
 class MultiplyOperation : CalculatorOperation {
     // Overrides the apply function defined in the interface
     override fun apply(a: Double, b: Double): Double =
-        // Returns the multiply of the two input values
+        // Returns multiply of the two input values
         a * b
 }

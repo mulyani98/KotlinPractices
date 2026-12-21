@@ -1,9 +1,9 @@
-import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.mououoo.kotlinpractices.trial.user.Dashboard
 import com.mououoo.kotlinpractices.trial.user.User
 import com.mououoo.kotlinpractices.trial.user.UserRepository
+import com.mououoo.kotlinpractices.util.SafeLogKotlin
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
@@ -44,7 +44,7 @@ class UserViewModel(
                 updateUi(dashboard)
 
             } catch (e: Exception) {
-                Log.e("User", "${e.message}")
+                SafeLogKotlin.e("User", "${e.message}")
             }
         }
     }

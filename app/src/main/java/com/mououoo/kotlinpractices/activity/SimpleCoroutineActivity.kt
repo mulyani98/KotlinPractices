@@ -6,6 +6,7 @@ import android.widget.ProgressBar
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import com.mououoo.kotlinpractices.R
+import com.mououoo.kotlinpractices.util.SafeLogKotlin
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -13,6 +14,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlin.coroutines.cancellation.CancellationException
+import kotlin.time.Duration.Companion.milliseconds
 
 class SimpleCoroutineActivity : AppCompatActivity() {
 
@@ -52,13 +54,14 @@ class SimpleCoroutineActivity : AppCompatActivity() {
         // Dispatchers.Default -> Launch coroutine on thread background
         job = CoroutineScope(Dispatchers.Default).launch {
             try {
-                delay(3000) // delay non-blocking 3 sec
+                delay(3000.milliseconds) // delay non-blocking 3 sec
                 // Dispatchers.Main -> Update UI on main thread
                 withContext(Dispatchers.Main) {
                     tvStatus.text = getString(R.string.coroutine_task_finished)
                 }
             } catch (e: CancellationException) {
                 wasCancelled = true
+                SafeLogKotlin.e("SimpleCoroutineActivity","Exception e: $e")
             } finally {
                 withContext(Dispatchers.Main) {
                     if (!wasCancelled) {

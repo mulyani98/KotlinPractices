@@ -12,20 +12,20 @@ import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.material.Button
-import androidx.compose.material.Icon
-import androidx.compose.material.IconButton
-import androidx.compose.material.MaterialTheme
-import androidx.compose.material.Scaffold
-import androidx.compose.material.Text
-import androidx.compose.material.TopAppBar
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material3.Button
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -39,7 +39,6 @@ fun TaskOneScreen(viewModel: CounterViewModel) {
     val value1 = viewModel.valueX.observeAsState()
     val value2 = viewModel.valueY.observeAsState()
     val value3 = viewModel.valueZ.observeAsState()
-    val context = LocalContext.current
     val activity = LocalActivity.current
 
     Scaffold(
@@ -64,7 +63,9 @@ fun TaskOneScreen(viewModel: CounterViewModel) {
                         Spacer(modifier = Modifier.weight(1f))
                     }
                 },
-                backgroundColor = MaterialTheme.colors.primary
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.primary
+                )
             )
         }
     ) { paddingValues ->
@@ -91,10 +92,10 @@ fun TaskOneScreen(viewModel: CounterViewModel) {
 
                 item {
                     // Text fields displaying the values
-                    Text(text = context.getString(R.string.value_x, value1.value))
-                    Text(text = context.getString(R.string.value_y, value2.value))
+                    Text(text = stringResource(R.string.value_x, value1.value ?: 0))
+                    Text(text = stringResource(R.string.value_y, value2.value ?: 0))
                     Text(
-                        text = context.getString(R.string.value_z, value3.value),
+                        text = stringResource(R.string.value_z, value3.value ?: 0),
                         modifier = Modifier.padding(bottom = 16.dp)
                     )
                 }

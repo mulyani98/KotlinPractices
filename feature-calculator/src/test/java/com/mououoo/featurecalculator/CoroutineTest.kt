@@ -66,11 +66,11 @@ class CoroutineTest {
     */
 
     /*
-    * coroutineCheck() → launch coroutine
-    * launch() → menghasilkan Job
-    * Job dikembalikan ke test
-    * .join() → tunggu Job sampai coroutine selesai
-    * baru test selesai
+    * coroutineCheck() → Launches a coroutine
+    * launch() → Returns a Job
+    * The Job is returned to the test
+    * .join() → Waits for the coroutine to complete
+    * The test finishes only after the coroutine completes
     *
     */
 
@@ -83,35 +83,36 @@ class CoroutineTest {
 
     @Test
     fun testSuspendPR() = runTest {
-        // apakah "after suspendCoroutine" akan muncul setelah "suspendCoroutine"? YES
+        // Will "after suspendCoroutine" be printed after "suspendCoroutine"? YES
         suspendCoroutine()
         println("After Suspend Coroutine")
     }
 
-    // ----------------------------------
+// ----------------------------------
 
     /*
-    * PR:
-
-misal ada fungsi:
-
-var resumed = false
-suspend fun suspendCoroutine() {
-        delay(3000.milliseconds)
-        Log.d("Test", "suspendCoroutine")
-        resumed = true
-    }
-// TODO buat test untuk cek resumed ketika kurang dari 3000, pas 3000, dan lebih dari 3000
-
-* cari bedanya
-SupervisorJob() dan Job()
-
-praktikkan di unit test
-
- *
- * coba scope.runCatching()
-
- */
+     * TODO:
+     *
+     * Given the following function:
+     *
+     * var resumed = false
+     *
+     * suspend fun suspendCoroutine() {
+     *     delay(3000.milliseconds)
+     *     Log.d("Test", "suspendCoroutine")
+     *     resumed = true
+     * }
+     *
+     * 1. Create unit tests to verify the value of `resumed`:
+     *    - Before 3000 ms
+     *    - At 3000 ms
+     *    - After 3000 ms
+     *
+     * 2. Investigate the differences between SupervisorJob() and Job().
+     *    - Demonstrate their behavior through unit tests.
+     *
+     * 3. Experiment with scope.runCatching().
+     */
 
     private var resumed = false
 
@@ -133,7 +134,7 @@ praktikkan di unit test
             suspendCoroutinePR()
         }
 
-        advanceTimeBy(2999)
+        advanceTimeBy(2999.milliseconds)
 
         println("Time: 2999ms")
         println("resumed: $resumed")
@@ -151,7 +152,7 @@ praktikkan di unit test
             suspendCoroutinePR()
         }
 
-        advanceTimeBy(3000)
+        advanceTimeBy(3000.milliseconds)
         runCurrent()
 
         println("Time: 3000ms")
@@ -170,7 +171,7 @@ praktikkan di unit test
             suspendCoroutinePR()
         }
 
-        advanceTimeBy(3001)
+        advanceTimeBy(3001.milliseconds)
         runCurrent()
 
         println("Time: 3001ms")
@@ -195,7 +196,7 @@ praktikkan di unit test
         val childB = scope.launch {
             println("Child B: started")
 
-            delay(1000)
+            delay(1000.milliseconds)
 
             println("Child B: finished")
         }
@@ -234,14 +235,14 @@ praktikkan di unit test
         val childB = scope.launch {
             println("Child B: started")
 
-            delay(1000)
+            delay(1000.milliseconds)
 
             println("Child B: finished")
         }
 
         childA.join()
 
-        advanceTimeBy(1000)
+        advanceTimeBy(1000.milliseconds)
         runCurrent()
 
         println("Child A cancelled: ${childA.isCancelled}")
@@ -282,12 +283,12 @@ praktikkan di unit test
     }
 
     suspend fun getUser(): String {
-        delay(1000)
+        delay(1000.milliseconds)
         return "User"
     }
 
     suspend fun getPosts(): List<String> {
-        delay(1000)
+        delay(1000.milliseconds)
         return listOf("Post 1", "Post 2")
     }
 

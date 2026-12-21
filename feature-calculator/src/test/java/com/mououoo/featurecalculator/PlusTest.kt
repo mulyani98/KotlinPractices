@@ -4,7 +4,7 @@ import com.mououoo.featurecalculator.old.Plus
 import junit.framework.TestCase.assertEquals
 import kotlin.test.Test
 
-class PlusTest() {
+class PlusTest {
 
     @Test
     fun testPlus_twoPositiveNumbers_returnsCorrectResult() {

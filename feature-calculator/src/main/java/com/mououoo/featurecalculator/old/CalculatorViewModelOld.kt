@@ -1,7 +1,6 @@
 package com.mououoo.featurecalculator.old
 
 import androidx.lifecycle.ViewModel
-import com.mououoo.featurecalculator.old.Plus
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 
